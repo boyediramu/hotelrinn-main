@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hotel Management System Design System
+   Inspired by luxury hotel brands - elegant, warm, sophisticated
+   Typography: Playfair Display (headings) + Inter (body)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Core colors - Luxurious navy and warm gold palette */
+    --background: 40 20% 98%;
+    --foreground: 220 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 30% 15%;
+
+    /* Primary - Deep navy blue */
+    --primary: 220 60% 20%;
+    --primary-foreground: 40 20% 98%;
+
+    /* Secondary - Warm beige */
+    --secondary: 35 30% 92%;
+    --secondary-foreground: 220 30% 15%;
+
+    /* Muted - Soft gray with warmth */
+    --muted: 40 15% 94%;
+    --muted-foreground: 220 15% 45%;
+
+    /* Accent - Luxurious gold */
+    --accent: 38 80% 50%;
+    --accent-foreground: 220 30% 15%;
+
+    /* Gold variants for special elements */
+    --gold: 38 80% 50%;
+    --gold-light: 42 70% 65%;
+    --gold-dark: 35 85% 40%;
+
+    /* Navy variants */
+    --navy: 220 60% 20%;
+    --navy-light: 220 45% 35%;
+    --navy-dark: 220 70% 12%;
+
+    /* Status colors */
+    --success: 145 60% 40%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 220 30% 15%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 20% 88%;
+    --input: 40 20% 88%;
+    --ring: 38 80% 50%;
+
+    --radius: 0.5rem;
+
+    /* Sidebar */
+    --sidebar-background: 220 60% 15%;
+    --sidebar-foreground: 40 20% 95%;
+    --sidebar-primary: 38 80% 50%;
+    --sidebar-primary-foreground: 220 30% 15%;
+    --sidebar-accent: 220 50% 25%;
+    --sidebar-accent-foreground: 40 20% 95%;
+    --sidebar-border: 220 50% 25%;
+    --sidebar-ring: 38 80% 50%;
+
+    /* Custom shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(220 30% 15% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(220 30% 15% / 0.08), 0 2px 4px -2px hsl(220 30% 15% / 0.06);
+    --shadow-lg: 0 10px 15px -3px hsl(220 30% 15% / 0.08), 0 4px 6px -4px hsl(220 30% 15% / 0.06);
+    --shadow-gold: 0 4px 14px 0 hsl(38 80% 50% / 0.25);
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(38 80% 50%), hsl(42 70% 60%));
+    --gradient-navy: linear-gradient(135deg, hsl(220 60% 20%), hsl(220 70% 12%));
+    --gradient-hero: linear-gradient(180deg, hsl(220 60% 15% / 0.9), hsl(220 60% 20% / 0.95));
+  }
+
+  .dark {
+    --background: 220 30% 8%;
+    --foreground: 40 20% 95%;
+
+    --card: 220 30% 12%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 220 30% 12%;
+    --popover-foreground: 40 20% 95%;
+
+    --primary: 38 80% 55%;
+    --primary-foreground: 220 30% 10%;
+
+    --secondary: 220 30% 18%;
+    --secondary-foreground: 40 20% 95%;
+
+    --muted: 220 25% 18%;
+    --muted-foreground: 40 15% 65%;
+
+    --accent: 38 80% 50%;
+    --accent-foreground: 220 30% 10%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 25% 22%;
+    --input: 220 25% 22%;
+    --ring: 38 80% 55%;
+
+    --sidebar-background: 220 30% 6%;
+    --sidebar-foreground: 40 20% 95%;
+    --sidebar-primary: 38 80% 55%;
+    --sidebar-primary-foreground: 220 30% 10%;
+    --sidebar-accent: 220 30% 15%;
+    --sidebar-accent-foreground: 40 20% 95%;
+    --sidebar-border: 220 30% 15%;
+    --sidebar-ring: 38 80% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply bg-accent text-accent-foreground hover:opacity-90 transition-all duration-200;
+    box-shadow: var(--shadow-gold);
+  }
+
+  .card-elegant {
+    @apply bg-card rounded-lg border border-border/50;
+    box-shadow: var(--shadow-md);
+  }
+
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-overlay {
+    background: var(--gradient-hero);
+  }
+}
